@@ -3,9 +3,9 @@
   "name": "net_revenue_chart",
   "position": {
     "x": 24,
-    "y": 288,
+    "y": 296,
     "z": 7000,
-    "height": 388,
+    "height": 380,
     "width": 700,
     "tabOrder": 7000
   },
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Price Curve"
+                      "Entity": "Tested Price"
                     }
                   },
                   "Property": "Monthly Rate"
                 }
               },
-              "queryRef": "Price Curve.Monthly Rate",
+              "queryRef": "Tested Price.Monthly Rate",
               "nativeQueryRef": "Monthly Rate",
               "active": true
             }
@@ -138,7 +138,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Price Curve"
+                    "Entity": "Tested Price"
                   }
                 },
                 "Property": "Monthly Rate"

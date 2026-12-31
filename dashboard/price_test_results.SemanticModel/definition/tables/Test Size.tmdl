@@ -1,0 +1,53 @@
+/// Offers in each risk group, the smallest change the test could reliably detect, and the offers per price needed to settle the question.
+table 'Test Size'
+	lineageTag: ed077b81-86ab-5890-9779-ee86dc23fd54
+
+	column 'Risk Group'
+		dataType: string
+		isHidden
+		lineageTag: 4c152a4e-6fe3-5fe6-b0a8-d6ad7a56d3f3
+		summarizeBy: none
+		sourceColumn: Risk Group
+
+		annotation SummarizationSetBy = User
+
+	column Offers
+		dataType: int64
+		formatString: #,0
+		lineageTag: cd5ab8d6-eee7-5c84-8033-1e33cd9010ac
+		summarizeBy: none
+		sourceColumn: Offers
+
+		annotation SummarizationSetBy = User
+
+	column Detectable
+		dataType: double
+		formatString: 0%
+		lineageTag: 720328f8-54fd-5411-a08d-9f16ac5664ff
+		summarizeBy: none
+		sourceColumn: Detectable
+
+		annotation SummarizationSetBy = User
+
+	column Needed
+		dataType: int64
+		formatString: #,0
+		lineageTag: c2f7c7e1-efb2-593e-a3b1-58f52e85d233
+		summarizeBy: none
+		sourceColumn: Needed
+
+		annotation SummarizationSetBy = User
+
+	partition 'Test Size' = m
+		mode: import
+		source =
+				let
+				    Summary = Json.Document(Web.Contents(DataUrl, [RelativePath = "summary.json"])),
+				    Groups = #table(type table [#"Risk Group" = text], {{"Low"}, {"Medium"}, {"High"}}),
+				    Offers = Table.AddColumn(Groups, "Offers", each Record.Field(Record.Field(Summary, "net_" & Text.Upper([Risk Group])), "offers"), Int64.Type),
+				    Detectable = Table.AddColumn(Offers, "Detectable", each Record.Field(Summary[detectable_per_point], Text.Upper([Risk Group])), type number),
+				    Needed = Table.AddColumn(Detectable, "Needed", each Record.Field(Summary, "offers_per_price_to_settle_" & Text.Upper([Risk Group])), Int64.Type)
+				in
+				    Needed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,62 @@
+/// Net revenue per offer compared with each risk group's normal price. The normal price itself has no row.
+table 'Gain over Normal'
+	lineageTag: c11993d5-fe3e-5ed4-a055-205e99c70630
+
+	column 'Risk Group'
+		dataType: string
+		isHidden
+		lineageTag: fa4a1846-cb29-514d-8d29-0b89e82ffca4
+		summarizeBy: none
+		sourceColumn: Risk Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Monthly Rate'
+		dataType: double
+		isHidden
+		formatString: 0.00\%
+		lineageTag: f585898c-2841-5f79-a62c-9b1a2881ae84
+		summarizeBy: none
+		sourceColumn: Monthly Rate
+
+		annotation SummarizationSetBy = User
+
+	column Gain
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e68cedde-0757-55bc-897a-897805365536
+		summarizeBy: none
+		sourceColumn: Gain
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain Low'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ff88f6fa-4cfb-53fa-bc66-63bd17cbc590
+		summarizeBy: none
+		sourceColumn: Gain Low
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain High'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 995978a3-f681-51f7-a5ef-36ee80ac8d27
+		summarizeBy: none
+		sourceColumn: Gain High
+
+		annotation SummarizationSetBy = User
+
+	partition 'Gain over Normal' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "gain_over_normal_price.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"risk_group", "rate", "gain", "lower", "upper"}),
+				    Named = Table.RenameColumns(Kept, {{"risk_group", "Risk Group"}, {"rate", "Monthly Rate"}, {"gain", "Gain"}, {"lower", "Gain Low"}, {"upper", "Gain High"}}),
+				    Typed = Table.TransformColumnTypes(Named, {{"Risk Group", type text}, {"Monthly Rate", type number}, {"Gain", type number}, {"Gain Low", type number}, {"Gain High", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

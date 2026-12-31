@@ -1,4 +1,28 @@
-relationship c6b30827-fe94-5d21-a552-7f58cde93772
+relationship ccc06dff-7574-50f0-80eb-54838f25dc0f
 	fromColumn: 'Price Curve'.'Risk Group'
 	toColumn: 'Risk Group'.'Risk Group'
+
+relationship 372e68c6-44f1-515b-9660-2b9dca081f11
+	fromColumn: 'Demand Curve'.'Risk Group'
+	toColumn: 'Risk Group'.'Risk Group'
+
+relationship f05fad59-23a9-53cf-ba06-5ca8ae60b4ac
+	fromColumn: 'Gain over Normal'.'Risk Group'
+	toColumn: 'Risk Group'.'Risk Group'
+
+relationship b7e3912a-651e-5053-a534-793263ba8044
+	fromColumn: 'Test Size'.'Risk Group'
+	toColumn: 'Risk Group'.'Risk Group'
+
+relationship cd76c212-b241-5b7c-bf1b-0634d8eadc1b
+	fromColumn: 'Price Curve'.'Monthly Rate'
+	toColumn: 'Tested Price'.'Monthly Rate'
+
+relationship a7d9a1d2-a5e8-5053-a356-8d1ae30d53f8
+	fromColumn: 'Demand Curve'.'Monthly Rate'
+	toColumn: 'Tested Price'.'Monthly Rate'
+
+relationship 7b4fd6be-4df9-50bd-b2a7-348ba4e44948
+	fromColumn: 'Gain over Normal'.'Monthly Rate'
+	toColumn: 'Tested Price'.'Monthly Rate'
 

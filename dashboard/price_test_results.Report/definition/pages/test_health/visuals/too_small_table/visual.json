@@ -31,45 +31,45 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Risk Group"
+                      "Entity": "Key Measures"
                     }
                   },
                   "Property": "Offers Used"
                 }
               },
-              "queryRef": "Risk Group.Offers Used",
+              "queryRef": "Key Measures.Offers Used",
               "nativeQueryRef": "Offers Used"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Risk Group"
+                      "Entity": "Key Measures"
                     }
                   },
                   "Property": "Smallest Detectable Change"
                 }
               },
-              "queryRef": "Risk Group.Smallest Detectable Change",
+              "queryRef": "Key Measures.Smallest Detectable Change",
               "nativeQueryRef": "Smallest Detectable Change",
               "displayName": "Smallest Change It Could Detect"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Risk Group"
+                      "Entity": "Key Measures"
                     }
                   },
                   "Property": "Offers Needed per Price"
                 }
               },
-              "queryRef": "Risk Group.Offers Needed per Price",
+              "queryRef": "Key Measures.Offers Needed per Price",
               "nativeQueryRef": "Offers Needed per Price"
             }
           ]
@@ -167,7 +167,7 @@
             }
           },
           "selector": {
-            "metadata": "Risk Group.Offers Used"
+            "metadata": "Key Measures.Offers Used"
           }
         },
         {
@@ -181,7 +181,7 @@
             }
           },
           "selector": {
-            "metadata": "Risk Group.Smallest Detectable Change"
+            "metadata": "Key Measures.Smallest Detectable Change"
           }
         },
         {
@@ -195,7 +195,7 @@
             }
           },
           "selector": {
-            "metadata": "Risk Group.Offers Needed per Price"
+            "metadata": "Key Measures.Offers Needed per Price"
           }
         }
       ]

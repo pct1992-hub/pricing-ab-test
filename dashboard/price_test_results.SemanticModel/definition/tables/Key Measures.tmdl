@@ -22,13 +22,13 @@ table 'Key Measures'
 
 	/// Net revenue at the tested price with the highest estimate, blank elsewhere. Marks one point on the chart.
 	measure 'Highest Estimate' =
-			IF(SELECTEDVALUE('Price Curve'[Monthly Rate]) = SELECTEDVALUE('Risk Group'[Highest Estimate Price]), [Net Revenue per Offer])
+			IF(SELECTEDVALUE('Tested Price'[Monthly Rate]) = SELECTEDVALUE('Risk Group'[Highest Estimate Price]), [Net Revenue per Offer])
 		formatString: #,0.0
 		lineageTag: 7722432b-b408-518c-bfa0-b38c6a4a65b9
 
 	/// Net revenue at the normal price, blank elsewhere. Marks one point on the chart.
 	measure 'Normal Price Point' =
-			IF(SELECTEDVALUE('Price Curve'[Monthly Rate]) = SELECTEDVALUE('Risk Group'[Normal Price]), [Net Revenue per Offer])
+			IF(SELECTEDVALUE('Tested Price'[Monthly Rate]) = SELECTEDVALUE('Risk Group'[Normal Price]), [Net Revenue per Offer])
 		formatString: #,0.0
 		lineageTag: f4fea9af-9825-5eb2-91cd-c7cc1252eeac
 
@@ -39,32 +39,32 @@ table 'Key Measures'
 
 	/// Net revenue per offer compared with the group's normal price.
 	measure 'Gain over Normal Price' =
-			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Gain over Normal]))
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Gain over Normal'[Gain]))
 		formatString: +0.0;-0.0;0.0
 		lineageTag: 89d9db74-0930-54ab-9f85-4c518e7257fc
 
 	/// The 95% range of the gain, widened because every price was checked.
 	measure 'Gain over Normal Price Range' =
-			VAR lo = IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Gain Low]))
-			VAR hi = IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Gain High]))
+			VAR lo = IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Gain over Normal'[Gain Low]))
+			VAR hi = IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Gain over Normal'[Gain High]))
 			RETURN IF(NOT ISBLANK(lo), FORMAT(lo, "+0.0;-0.0;0.0") & " to " & FORMAT(hi, "+0.0;-0.0;0.0"))
 		lineageTag: 9c8f2e8a-2b29-5468-bdaf-a954d06152ec
 
 	/// Estimated share of customers who applied.
 	measure 'Share Applied' =
-			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Applied]))
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Demand Curve'[Applied]))
 		formatString: 0.0%
 		lineageTag: 1b5a91dc-e342-5b52-967d-967f01ddbdb4
 
 	/// Lower end of the 95% range.
 	measure 'Share Applied Low' =
-			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Applied Low]))
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Demand Curve'[Applied Low]))
 		formatString: 0.0%
 		lineageTag: 9e56dc59-03c1-5a93-86cd-1f63e609c86f
 
 	/// Upper end of the 95% range.
 	measure 'Share Applied High' =
-			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Applied High]))
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Demand Curve'[Applied High]))
 		formatString: 0.0%
 		lineageTag: 57ec96cf-9e44-598b-a1de-f6964da12ebd
 
@@ -88,9 +88,27 @@ table 'Key Measures'
 
 	/// Letters with a rate within 0.25 points of this price. Neighboring prices share letters.
 	measure 'Offers near This Price' =
-			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Offers Nearby]))
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Demand Curve'[Offers Nearby]))
 		formatString: #,0
 		lineageTag: b037b702-60f4-5661-8046-bfaa7eed4a3d
+
+	/// Offers behind the loan size and revenue results.
+	measure 'Offers Used' =
+			SUM('Test Size'[Offers])
+		formatString: #,0
+		lineageTag: b5fdcb6c-4902-542b-acdf-ed7eddca9f05
+
+	/// Smallest change per 1 point cut the test could find 80% of the time, as a share of average net revenue.
+	measure 'Smallest Detectable Change' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Test Size'[Detectable]))
+		formatString: 0%
+		lineageTag: 9b64e5ad-584e-510d-874d-2f3f55b01460
+
+	/// Offers needed at each price to settle whether a lower price beats the normal one.
+	measure 'Offers Needed per Price' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Test Size'[Needed]))
+		formatString: #,0
+		lineageTag: 32f78654-d58e-5579-9b85-1530db87c4ca
 
 	/// Share who applied in one price band.
 	measure 'Share Applied in Band' =
@@ -170,7 +188,7 @@ table 'Key Measures'
 
 	/// Recommendation from the decision rule, over all risk groups.
 	measure 'Verdict Card' =
-			IF(COUNTROWS(FILTER(ALL('Risk Group'), 'Risk Group'[Verdict] = "Change the price")) = 0, "Keep the Normal Price for Now", "Change the Price")
+			IF(COUNTROWS(FILTER(ALL('Risk Group'), 'Risk Group'[Verdict] = "Change the price")) = 0, "Keep the Normal Price", "Change the Price")
 		lineageTag: 989e4a32-aa68-5a0d-a608-265ac4bb81ab
 
 	/// Chart title that names the chosen risk group.

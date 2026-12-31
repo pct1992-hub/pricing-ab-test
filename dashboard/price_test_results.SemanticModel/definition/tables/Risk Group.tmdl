@@ -1,4 +1,4 @@
-/// One row per risk group: its normal price, the decision rule's verdict, and the size of the test.
+/// One row per risk group: its normal price and the decision rule's verdict.
 table 'Risk Group'
 	lineageTag: 141bdccf-79ab-5844-b26f-599797056c8f
 
@@ -119,48 +119,17 @@ table 'Risk Group'
 
 		annotation SummarizationSetBy = User
 
-	column 'Offers Used'
-		dataType: int64
-		formatString: #,0
-		lineageTag: b6bfa6c4-61e3-59a3-9595-bc97c5fbb3f4
-		summarizeBy: none
-		sourceColumn: Offers Used
-
-		annotation SummarizationSetBy = User
-
-	column 'Smallest Detectable Change'
-		dataType: double
-		formatString: 0%
-		lineageTag: a4e3d8da-b65a-5121-a7d8-0d86c7e549eb
-		summarizeBy: none
-		sourceColumn: Smallest Detectable Change
-
-		annotation SummarizationSetBy = User
-
-	column 'Offers Needed per Price'
-		dataType: int64
-		formatString: #,0
-		lineageTag: 1a6d0a42-bbe5-51ff-8b90-56a3464e4ef5
-		summarizeBy: none
-		sourceColumn: Offers Needed per Price
-
-		annotation SummarizationSetBy = User
-
 	partition 'Risk Group' = m
 		mode: import
 		source =
 				let
 				    Rule = Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "decision_rule.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
-				    Summary = Json.Document(Web.Contents(DataUrl, [RelativePath = "summary.json"])),
 				    // Average rate and share who applied, from docs/data_and_design_checks.md in the same repository.
 				    Facts = #table(type table [Group = text, Order = Int64.Type, Rate = number, Applied = number], {{"Low", 1, 5.95, 0.178}, {"Medium", 2, 7.35, 0.174}, {"High", 3, 8.42, 0.060}}),
 				    Joined = Table.ExpandTableColumn(Table.NestedJoin(Rule, {"risk_group"}, Facts, {"Group"}, "Facts", JoinKind.Inner), "Facts", {"Order", "Rate", "Applied"}),
-				    Used = Table.AddColumn(Joined, "Offers Used", each Record.Field(Record.Field(Summary, "net_" & Text.Upper([risk_group])), "offers")),
-				    Detect = Table.AddColumn(Used, "Smallest Detectable Change", each Record.Field(Summary[detectable_per_point], Text.Upper([risk_group]))),
-				    Needed = Table.AddColumn(Detect, "Offers Needed per Price", each Record.Field(Summary, "offers_per_price_to_settle_" & Text.Upper([risk_group]))),
-				    Named = Table.RenameColumns(Needed, {{"risk_group", "Risk Group"}, {"Order", "Sort Order"}, {"normal_rate", "Normal Price"}, {"net_at_normal", "Net Revenue at Normal Price"}, {"bar", "Gain Needed"}, {"top_price", "Highest Estimate Price"}, {"best_lower_price", "Best Lower Price"}, {"gain", "Gain"}, {"lower", "Gain Low"}, {"upper", "Gain High"}, {"verdict", "Verdict"}, {"Rate", "Average Rate Offered"}, {"Applied", "Share Who Applied"}}),
+				    Named = Table.RenameColumns(Joined, {{"risk_group", "Risk Group"}, {"Order", "Sort Order"}, {"normal_rate", "Normal Price"}, {"net_at_normal", "Net Revenue at Normal Price"}, {"bar", "Gain Needed"}, {"top_price", "Highest Estimate Price"}, {"best_lower_price", "Best Lower Price"}, {"gain", "Gain"}, {"lower", "Gain Low"}, {"upper", "Gain High"}, {"verdict", "Verdict"}, {"Rate", "Average Rate Offered"}, {"Applied", "Share Who Applied"}}),
 				    Kept = Table.RemoveColumns(Named, {"gain_half_losses", "gain_double_losses"}),
-				    Typed = Table.TransformColumnTypes(Kept, {{"Risk Group", type text}, {"Sort Order", Int64.Type}, {"Normal Price", type number}, {"Net Revenue at Normal Price", type number}, {"Gain Needed", type number}, {"Highest Estimate Price", type number}, {"Best Lower Price", type number}, {"Gain", type number}, {"Gain Low", type number}, {"Gain High", type number}, {"Verdict", type text}, {"Average Rate Offered", type number}, {"Share Who Applied", type number}, {"Offers Used", Int64.Type}, {"Smallest Detectable Change", type number}, {"Offers Needed per Price", Int64.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Kept, {{"Risk Group", type text}, {"Verdict", type text}, {"Normal Price", type number}, {"Net Revenue at Normal Price", type number}, {"Gain Needed", type number}, {"Highest Estimate Price", type number}, {"Best Lower Price", type number}, {"Gain", type number}, {"Gain Low", type number}, {"Gain High", type number}, {"Average Rate Offered", type number}, {"Share Who Applied", type number}, {"Sort Order", Int64.Type}}, "en-US")
 				in
 				    Typed
 

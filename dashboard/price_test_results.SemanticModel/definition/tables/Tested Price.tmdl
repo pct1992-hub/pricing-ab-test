@@ -1,0 +1,24 @@
+/// Every monthly rate the results cover, from 3.25% to 11.75% in steps of 0.25 points.
+table 'Tested Price'
+	lineageTag: 28254cbe-7e14-5819-b1da-d8461759f183
+
+	column 'Monthly Rate'
+		dataType: double
+		isKey
+		formatString: 0.00\%
+		lineageTag: 533794b8-c1e1-5bcd-8d6e-c781e46b5677
+		summarizeBy: none
+		sourceColumn: Monthly Rate
+
+		annotation SummarizationSetBy = User
+
+	partition 'Tested Price' = m
+		mode: import
+		source =
+				let
+				    Rates = List.Numbers(3.25, 35, 0.25),
+				    Source = Table.FromList(Rates, Splitter.SplitByNothing(), type table [#"Monthly Rate" = number])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

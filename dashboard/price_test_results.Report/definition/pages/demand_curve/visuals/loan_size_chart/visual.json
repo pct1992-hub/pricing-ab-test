@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Price Curve"
+                      "Entity": "Tested Price"
                     }
                   },
                   "Property": "Monthly Rate"
                 }
               },
-              "queryRef": "Price Curve.Monthly Rate",
+              "queryRef": "Tested Price.Monthly Rate",
               "nativeQueryRef": "Monthly Rate",
               "active": true
             }
@@ -59,7 +59,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Price Curve"
+                    "Entity": "Tested Price"
                   }
                 },
                 "Property": "Monthly Rate"

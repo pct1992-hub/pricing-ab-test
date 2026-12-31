@@ -1,0 +1,71 @@
+/// Share who applied and the number of letters near each price, for each risk group and tested price. Grouped estimates only.
+table 'Demand Curve'
+	lineageTag: d0e49ad7-3fb7-5c38-ab66-d4150848f88e
+
+	column 'Risk Group'
+		dataType: string
+		isHidden
+		lineageTag: d284118d-36f9-5f60-8112-42bba8f0c081
+		summarizeBy: none
+		sourceColumn: Risk Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Monthly Rate'
+		dataType: double
+		isHidden
+		formatString: 0.00\%
+		lineageTag: 115c10b0-fca4-536e-8f59-f8e3bfade502
+		summarizeBy: none
+		sourceColumn: Monthly Rate
+
+		annotation SummarizationSetBy = User
+
+	column Applied
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0825b124-c436-5092-93dd-230849264ddf
+		summarizeBy: none
+		sourceColumn: Applied
+
+		annotation SummarizationSetBy = User
+
+	column 'Applied Low'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 126a00df-4974-5de9-806f-e8601cc88cfd
+		summarizeBy: none
+		sourceColumn: Applied Low
+
+		annotation SummarizationSetBy = User
+
+	column 'Applied High'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5228be60-026b-57e2-90ac-ce6534d17bab
+		summarizeBy: none
+		sourceColumn: Applied High
+
+		annotation SummarizationSetBy = User
+
+	column 'Offers Nearby'
+		dataType: int64
+		formatString: #,0
+		lineageTag: c5fb3e5a-b087-591b-ab0c-e2e04cd9fae1
+		summarizeBy: none
+		sourceColumn: Offers Nearby
+
+		annotation SummarizationSetBy = User
+
+	partition 'Demand Curve' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "demand_curve.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"risk_group", "rate", "estimate", "lower", "upper", "offers_within_0.25"}),
+				    Named = Table.RenameColumns(Kept, {{"risk_group", "Risk Group"}, {"rate", "Monthly Rate"}, {"estimate", "Applied"}, {"lower", "Applied Low"}, {"upper", "Applied High"}, {"offers_within_0.25", "Offers Nearby"}}),
+				    Typed = Table.TransformColumnTypes(Named, {{"Risk Group", type text}, {"Monthly Rate", type number}, {"Applied", type number}, {"Applied Low", type number}, {"Applied High", type number}, {"Offers Nearby", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

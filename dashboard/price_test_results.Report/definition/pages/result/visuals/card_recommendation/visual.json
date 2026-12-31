@@ -5,7 +5,7 @@
     "x": 856,
     "y": 112,
     "z": 5000,
-    "height": 98,
+    "height": 108,
     "width": 400,
     "tabOrder": 5000
   },
@@ -107,7 +107,39 @@
           }
         }
       ],
-      "layout": [
+      "fillCustom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "padding": [
         {
           "properties": {
             "paddingUniform": {
@@ -120,6 +152,42 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "cardCalloutArea": [
+        {
+          "properties": {
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            }
           }
         }
       ]
@@ -158,7 +226,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'No risk group met the rule for changing its price.'"
+                  "Value": "'For now. No risk group met the rule for a change.'"
                 }
               }
             }
