@@ -5,3 +5,5 @@ scipy>=1.11
 matplotlib>=3.8
 pytest>=8
 econml>=0.15  # only for scripts/run_forest.py
+jupyter>=1.0  # only for building the reports with Quarto
+pypdf>=5.0  # only for tests/test_reports.py

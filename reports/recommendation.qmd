@@ -1,0 +1,74 @@
+---
+title: "Keep the Normal Price for Now"
+subtitle: "Pricing Recommendation from a Loan Price Test"
+author: "Peter Thompson"
+date: "2026-12-31"
+date-format: "MMMM D, YYYY"
+description: "One-page pricing recommendation, based on an independent analysis of a published loan pricing experiment."
+jupyter: python3
+format:
+  pdf:
+    output-file: one_page_recommendation.pdf
+    pdf-engine: xelatex
+    documentclass: scrartcl
+    papersize: letter
+    fontsize: 10pt
+    geometry: [top=0.6in, bottom=0.5in, left=0.85in, right=0.85in]
+    pagestyle: empty
+    mainfont: texgyreheros
+    sansfont: texgyreheros
+    sansfontoptions: ["Extension=.otf", "UprightFont=*-regular", "BoldFont=*-bold", "ItalicFont=*-italic", "BoldItalicFont=*-bolditalic"]
+    mainfontoptions: ["Extension=.otf", "UprightFont=*-regular", "BoldFont=*-bold", "ItalicFont=*-italic", "BoldItalicFont=*-bolditalic"]
+    fig-format: pdf
+    colorlinks: true
+    linkcolor: linkblue
+    urlcolor: linkblue
+    include-in-header: [preamble.tex, one_page.tex]
+---
+
+```{python}
+import sys
+from IPython.display import Markdown
+
+sys.path.insert(0, "../src")
+from pricing_test import report
+
+n = report.numbers()
+```
+
+**Written for a head of pricing.** In 2003, a consumer lender in South Africa mailed 53,810 past customers a loan offer at a randomly chosen interest rate. This is what that test says about cutting the price.
+
+::: takeaway
+**Recommendation: keep the normal rate in all three risk groups.** Each 1 point cut in the monthly rate lost `{python} n.lost` rand per letter sent, after losses (95% range: `{python} n.lost_range`). That's about `{python} n.lost_share` of average net revenue, or roughly `{python} n.lost_per_10k` rand for every 10,000 letters.
+:::
+
+## Why Not Cut the Price?
+
+- **Few extra customers.** A 1 point cut raised the share who applied by `{python} n.applied` points, from an average of 8.4%.
+- **Less interest on every loan.** A 1 point cut gives up about an eighth of the interest. Lending would have to grow by about 14% to replace it, and applications rose by less than 4%.
+- **The answer holds with other loss estimates.** Cuts earned less with losses half as large or twice as large.
+
+## Results by Risk Group
+
+```{python}
+Markdown(report.short_decision_table())
+```
+
+**"Can't tell" means keep the price for now.** No lower rate clearly beat the normal one, but each group was too small to rule out a gain of 10%, the smallest worth acting on. Medium risk at 7.75% is a lead to test, not a reason to change the price.
+
+## What to Do Next
+
+1. **Keep the normal rates,** and avoid deep cuts. Rates of 5.25% or lower for high risk, and 3.75% or lower for medium risk, clearly earned less.
+2. **If you test again, start with medium risk** at 7.75% against 9.75%. Plan for about `{python} n.settle["Medium"]` letters per price to detect a 10% gain. About `{python} n.settle_medium_as_seen` would do only if the gain is as large as this test's estimate. This test had 4,896 medium-risk customers in all.
+3. **Don't use this test to support a price increase.** Only 632 letters had a rate above normal, and nearly all came from three branches.
+4. **Measure profit next time.** Net revenue here is interest minus past-due amounts over 7 to 12 months. It leaves out funding, mailing, and staff costs.
+
+::: tryit
+**Plan Your Own Test: [Price Test Planner](https://pct1992-pricing-ab-test.streamlit.app).** Enter your prices and customer numbers to see how large a test you need, how long it takes, and how much sales must rise to break even. It's free, with no login. If it's asleep, select the button on the page to wake it.
+:::
+
+::: finetext
+**Limits:** past customers of one lender in 2003, reached by mail, at prices far above most loans today. The method carries over to other businesses, but the numbers don't. About 7 rand equaled 1 US dollar. The test measures what the lender earned, not whether the loans were good for borrowers.
+
+**Credits:** Dean Karlan and Jonathan Zinman designed and ran the experiment with the lender ([paper](https://doi.org/10.1257/aer.98.3.1040), [data](https://doi.org/10.7910/DVN/VCWHAH), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). This is an independent analysis of their published data. [Full report, code, and dashboard](https://github.com/pct1992-hub/pricing-ab-test).
+:::

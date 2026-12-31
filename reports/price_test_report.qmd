@@ -1,0 +1,249 @@
+---
+title: "A Lower Price Didn't Pay for Itself"
+subtitle: "An Analysis of a Real Loan Pricing Test with 53,810 Customers"
+author: "Peter Thompson"
+date: "2026-12-31"
+date-format: "MMMM D, YYYY"
+description: "An independent analysis of a published loan pricing experiment: what each price earned after losses, and what to do next."
+jupyter: python3
+fig-cap-location: top
+tbl-cap-location: top
+format:
+  html:
+    theme: [cosmo, report.scss]
+    toc: true
+    toc-title: "Contents"
+    toc-depth: 2
+    embed-resources: true
+    fig-format: retina
+    link-external-newwindow: true
+  pdf:
+    pdf-engine: xelatex
+    documentclass: scrartcl
+    papersize: letter
+    fontsize: 10pt
+    geometry: [margin=1in]
+    mainfont: texgyreheros
+    sansfont: texgyreheros
+    sansfontoptions: ["Extension=.otf", "UprightFont=*-regular", "BoldFont=*-bold", "ItalicFont=*-italic", "BoldItalicFont=*-bolditalic"]
+    mainfontoptions: ["Extension=.otf", "UprightFont=*-regular", "BoldFont=*-bold", "ItalicFont=*-italic", "BoldItalicFont=*-bolditalic"]
+    fig-format: pdf
+    fig-pos: "H"
+    colorlinks: true
+    linkcolor: linkblue
+    urlcolor: linkblue
+    include-in-header: preamble.tex
+---
+
+```{python}
+import sys
+from IPython.display import Markdown
+
+sys.path.insert(0, "../src")
+from pricing_test import report
+
+n = report.numbers()
+cut = n.s
+```
+
+::: takeaway
+**Cutting the price didn't pay for itself in this test.** Each 1 point cut in the monthly rate brought in a few more borrowers but earned `{python} n.lost` rand less per letter sent, after losses (95% range: `{python} n.lost_range`). That's about `{python} n.lost_share` of the `{python} n.average` rand average.
+
+**Recommendation: keep the normal price for now in all three risk groups.** No lower price clearly beat it. The test was too small within each group to rule out a worthwhile gain at every lower price, so the verdict is "can't tell," not "there is no gain."
+:::
+
+In 2003, a consumer lender in South Africa mailed loan offers to 53,810 past customers. Each customer's interest rate was chosen at random. The interest rate is the price of a loan, so this was a price test on real customers.
+
+Dean Karlan and Jonathan Zinman designed and ran the experiment with the lender. This report is an independent analysis of the data they published.
+
+::: tryit
+**Try the Live App: [Price Test Planner](https://pct1992-pricing-ab-test.streamlit.app).** Plan your own price test, read the results of one you've run, or explore this one. It's free, with nothing to install and no login. If it's asleep, select the button on the page to wake it.
+:::
+
+## Five Questions, Five Answers
+
+```{=latex}
+\begingroup\renewcommand{\arraystretch}{1.5}
+```
+
+| Question | Answer |
+|:------------------------|:----------------------------------------------------------|
+| Does a lower price bring in enough extra business to pay for itself? | No, on average. Applications rose `{python} n.applied` points for each 1 point cut, far too few to replace the interest given up. |
+| Is demand equally sensitive to price cuts and price increases? | This test can't show it. Only 632 letters had a price above normal, and nearly all came from three branches. |
+| Which price earned the most, after losses? | For low and high risk, the normal price. For medium risk, a rate of 7.75% had the highest estimate, but its range runs from a large loss to a large gain. |
+| Do customer groups respond differently enough to act on? | No difference was clear enough. |
+| How large should a price test be? | Larger than this one for a decision in each risk group: about `{python} n.settle["Low"]` to `{python} n.settle["High"]` letters per price. The app works out the size and length for your own business. |
+
+```{=latex}
+\endgroup
+```
+
+::: screenshot
+![**The Price Test Planner.** The Plan a Test tab shows how many customers a test needs, how long it takes, and how much sales must rise to break even. The numbers shown are an example.](images/live_app.png){#fig-app width=88% fig-alt="Screenshot of the Price Test Planner app. On the left are inputs such as current price, unit cost, and customers per week. On the right are the customers needed for each price, the number of weeks, and the profit at risk."}
+:::
+
+The [Power BI dashboard](https://github.com/pct1992-hub/pricing-ab-test/tree/main/dashboard) presents the same results in five pages, with buttons for each risk group.
+
+## How the Test Worked
+
+The lender mailed offers to past customers in good standing, in three waves: July, September, and October 2003. Rates ran from 3.25% to 14.75% **a month**, on a four-month loan. The lender sorted customers into three risk groups, each with its own normal rate, and drew each customer's rate at random within the group. About 95% of letters offered a rate below normal.
+
+```{python}
+Markdown(report.groups_table("**The Three Risk Groups**", "tbl-groups"))
+```
+
+**The main measure is net revenue per offer:** the interest due on a customer's loan minus the average amount past due, averaged over every letter sent. People who didn't respond count as zero. It isn't profit, because the data has no funding, mailing, or staff costs. Amounts are in rand. About 7 rand equaled 1 US dollar at the time.
+
+**The rules were set in advance.** The [analysis plan](https://github.com/pct1992-hub/pricing-ab-test/blob/main/analysis_plan.md) was saved to GitHub before this analysis calculated any result by price. The study was published in 2008, though, so its main findings were already known.
+
+## Was the Test Sound?
+
+**Yes, for price cuts.** Within each risk group and wave, customers offered different rates looked alike. Fourteen characteristics, such as age, income, and past loans, together explain 0.02% of the variation in rates. Pure chance would do at least that well 91% of the time.
+
+Five features of the test shaped the analysis:
+
+- **Rates were random only within risk groups.** Customers are compared only within the same risk group and wave.
+- **Some customers got a surprise discount after applying.** They're left out of loan size and revenue, which leaves 31,231 letters for those results. Applications use all 53,178 letters at or below the normal rate.
+- **Most people didn't respond.** 91.6% didn't apply. They stay in every average, because looking only at borrowers would hide the main effect of price.
+- **Customers of one branch aren't independent.** The ranges allow for that by grouping customers by branch.
+- **Letters above the normal rate were few and concentrated.** All 632 went out in the July pilot, and 626 came from three branches. They're analyzed separately.
+
+The full set of checks is in [Data and Design Checks](https://github.com/pct1992-hub/pricing-ab-test/blob/main/docs/data_and_design_checks.md).
+
+## The Common Mistake
+
+**Mixing all customers together makes price look almost three times as powerful as it is.** Low-risk customers got lower rates, and they were also more likely to apply at any price. A simple comparison of low and high rates is partly a comparison of different people.
+
+```{python}
+#| label: fig-mistake
+#| fig-cap: "**Mixing Risk Groups Makes Price Look More Powerful Than It Is.** Share who applied, by monthly rate. Shading is the 95% range. Based on 53,178 letters at or below the normal rate."
+#| fig-alt: "Two line charts of the share who applied by monthly rate. With all customers mixed together, it falls from 10.7% to 5.2%. Within risk group and wave, it falls from 9.8% to 7.6%."
+report.mistake_chart()
+```
+
+Mixed together, each 1 point increase in the rate seems to cut applications by `{python} n.applied_mixed` points. Compared within risk group and wave, the figure is `{python} n.applied` points. The same trap catches any price test in which better customers are more likely to see a lower price.
+
+## Why Cuts Didn't Pay
+
+**A 1 point cut brought in few extra customers but reduced the interest on every loan.**
+
+```{python}
+Markdown(report.one_point_cut_table("**What a 1 Point Cut Changed**", "tbl-cut"))
+```
+
+Here's the trade-off in rough terms. The average rate was about 8% a month, so a 1 point cut gives up about an eighth of the interest on each loan. To make that up, lending would have to grow by about 14%. Applications rose from an average of 8.4% by `{python} n.applied` points, which is less than 4%.
+
+Losses don't change the answer. Net revenue falls by `{python} n.lost_half` rand per 1 point cut if losses are half as large as recorded, and by `{python} n.lost_double` rand if they're twice as large.
+
+```{python}
+#| label: fig-demand
+#| fig-cap: "**Applications Rose Only a Little as the Price Fell.** Share who applied, by monthly rate. The dot marks the normal rate, and shading is the 95% range."
+#| fig-alt: "Three line charts of the share who applied by monthly rate, up to the normal rate. Low risk falls from 21.4% to 16.7%, medium risk is nearly flat from 18.1% to 17.5%, and high risk falls from 7.1% to 5.1%."
+report.demand_chart()
+```
+
+Lower prices did help customers get credit: more people borrowed, and they borrowed more. This analysis measures only what the lender earned.
+
+## Which Price Earned the Most
+
+**No lower price clearly beat the normal one in any risk group.** The plan set three conditions for a change: a gain of at least 10% of net revenue per offer and at least 1 rand, a 95% range above zero, and a gain that holds whether losses are half or twice as large.
+
+```{python}
+#| label: fig-gain
+#| fig-cap: "**No Lower Price Clearly Beat the Normal Price.** Net revenue per offer, compared with the normal rate (dot). The dashed line is the gain needed to change the price. Shading is the 95% range, widened to allow for checking every price. Scales differ."
+#| fig-alt: "Three line charts of the gain in net revenue per offer over the normal rate, for low, medium, and high risk. All three ranges are wide and include zero near the normal rate. Only medium risk has an estimate above the gain needed, around 7.75%."
+report.gain_chart()
+```
+
+```{python}
+Markdown(report.decision_table("**The Decision Rule, Applied to Each Risk Group**", "tbl-decision"))
+```
+
+- **Medium risk at 7.75%** looks better than the normal rate, but the range runs from a large loss to a large gain. It's a reason to test, not to change the price.
+- **Deep cuts clearly earned less** in two groups: 5.25% or lower for high risk, and 3.75% or lower for medium risk.
+- **The method affects the wording, not the action.** A straight-line version of the same analysis says "keep the price" in all three groups. The plan chose the curved version for the decision, so its more cautious verdict stands. Neither supports a cut.
+
+## Price Increases
+
+**This test can't show whether customers are more sensitive to increases than to cuts.** In the July pilot, applications fell 0.6 points for each 1 point above the normal rate (95% range: down 1.7 to up 0.4) and didn't move below it. A difference that large would appear by chance 38% of the time.
+
+This is more cautious than the published study, which found a much steeper drop above the normal rate: 1.72 points for each 1 point increase. This analysis reproduces that figure exactly. But only 42 of those 632 customers applied, and three branches are too few for the usual method to give a reliable range. With a range based on individual customers, the same estimate runs from about 0 to 3.4 points.
+
+That second look was added after the planned test, so treat it as exploratory. It doesn't show that the published finding is wrong, only that this data can't confirm it.
+
+## Customer Groups
+
+**No difference between customer groups was clear enough to act on.** The three comparisons were chosen in advance.
+
+```{python}
+Markdown(report.groups_compared_table("**Price Sensitivity by Customer Group**", "tbl-segments"))
+```
+
+Risk group came closest. A machine learning method (a causal forest) then looked for other price-sensitive customers. Tested on 17,714 customers it hadn't seen, the difference it predicted didn't appear.
+
+Gender, age, and marital status weren't used to set or suggest a price.
+
+## What This Test Could Detect
+
+**It was large enough for the overall answer, but not for each risk group or for price increases.** Overall, it could reliably detect a change of 1.8 rand per offer for each 1 point cut, and the result was 2.2. "Reliably" means 80% of the time, at 95% confidence.
+
+To settle the question within a group, a simple test of two prices would need about `{python} n.settle["Low"]` letters per price for low risk, `{python} n.settle["Medium"]` for medium risk, and `{python} n.settle["High"]` for high risk. The table shows what it would take to learn about price increases.
+
+```{python}
+Markdown(report.above_normal_table("**Letters Needed to Learn about Price Increases**", "tbl-above"))
+```
+
+Those letters would also need to be spread across many branches, not three.
+
+```{=latex}
+\Needspace*{17\baselineskip}
+```
+
+## Checks against the Published Study
+
+**All five published figures were reproduced** with the original authors' method before this analysis relied on its own code. The published figures come from the 2007 working paper version.
+
+```{python}
+Markdown(report.published_table("**Published Figures and the Same Figures Reproduced Here**", "tbl-published"))
+```
+
+The main result also holds under other reasonable choices.
+
+```{python}
+Markdown(report.checks_table("**How the Result Holds Up**", "tbl-checks"))
+```
+
+## Recommendation
+
+1. **Keep the normal rates for now:** 7.75% for low risk, 9.75% for medium risk, and 11.75% for high risk.
+2. **If you test again, start with medium risk,** at 7.75% against 9.75%. Finding a gain as small as the rule requires takes about `{python} n.settle["Medium"]` letters per price. If the gain is really as large as this test's estimate, about `{python} n.settle_medium_as_seen` would do, but estimates picked because they look best tend to shrink. This test had 4,896 medium-risk customers in all, so either size means more mailings.
+3. **Don't use this test to support a price increase.** Too few letters had one.
+4. **Track full losses and funding costs next time,** so that the decision rests on profit.
+
+## Limitations
+
+- **One lender in South Africa in 2003,** at prices far above most loans today. The method carries over to other businesses. The numbers don't.
+- **Past customers in good standing,** reached by mail. New customers may respond differently.
+- **Unopened letters.** Some customers may never have seen their price, which makes demand look less sensitive than it is.
+- **Net revenue isn't profit.** Past-due amounts stand in for the lender's actual losses, and they cover only the first 7 to 12 months.
+- **Short-term results.** Customers and competitors might react differently to a permanent change.
+- **Missing details.** The data doesn't record each letter's wording or deadline, so this analysis couldn't check that they were unrelated to the rate. The original authors report that they were.
+- **No clear difference isn't proof of no difference.**
+
+## How the Analysis Was Done
+
+- **Applications:** logistic regression on the rate, comparing customers within the same risk group and wave. The pilot is also split by how recently customers had borrowed.
+- **Net revenue, overall:** linear regression with the same comparisons. This was the one main test.
+- **Net revenue by price:** a smooth curve in the rate (a restricted cubic spline) for each risk group, read every 0.25 points up to the normal rate.
+- **Ranges:** branches were grouped in the regressions and resampled 2,000 times for the curves. Ranges for the gain over the normal rate are widened to allow for checking every price in all three groups.
+- **Changes to the plan:** one. The second look at the published estimate for price increases was added after the planned test found no clear bend.
+
+The code, tests, and grouped results are on [GitHub](https://github.com/pct1992-hub/pricing-ab-test). This report reads its results from the grouped tables there.
+
+## Credits, Data, and License
+
+**The experiment and data** are the work of Dean Karlan and Jonathan Zinman, with the lender. **This analysis** is by Peter Thompson, who had no part in the experiment.
+
+- **Paper:** Karlan, D., and Zinman, J. (2008). Credit Elasticities in Less-Developed Economies: Implications for Microfinance. *American Economic Review*, 98(3), 1040-1068. <https://doi.org/10.1257/aer.98.3.1040>
+- **Data:** Karlan, Dean; Zinman, Jonathan, 2020, "Credit Elasticities in Less Developed Economies: Implications in Microfinance", Harvard Dataverse, V1. <https://doi.org/10.7910/DVN/VCWHAH>
+- **License:** used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the stricter of the two licenses listed with the data. The data was grouped and analyzed, and no customer records are shared.

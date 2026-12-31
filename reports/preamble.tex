@@ -1,0 +1,37 @@
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{191919}
+\definecolor{muted}{HTML}{666666}
+\definecolor{tint}{HTML}{EAF2FC}
+\definecolor{plain}{HTML}{F5F5F3}
+\definecolor{linkblue}{HTML}{1A66C2}
+
+% Left-aligned text, lists, and boxes
+\AtBeginDocument{\raggedright\setlength{\parskip}{6pt plus 1pt}\setlength{\parindent}{0pt}\def\tightlist{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}}
+\setlist{itemsep=2pt, topsep=2pt, parsep=1pt, leftmargin=1.6em}
+\tcbset{report box/.style={boxrule=0pt, arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt, before skip=10pt, after skip=10pt, parbox=false, before upper={\raggedright\setlength{\parskip}{5pt}}}}
+\newtcolorbox{tryit}{report box, colback=tint, colframe=tint}
+\newtcolorbox{takeaway}{report box, colback=plain, colframe=plain}
+\newenvironment{finetext}{\footnotesize\color{muted}}{}
+
+% Title block and headings
+\makeatletter
+\renewcommand{\maketitle}{%
+  {\LARGE\bfseries\color{ink}\@title\par}\vspace{-1pt}%
+  {\large\color{muted}\@subtitle\par}\vspace{1pt}%
+  {\small\@author\enspace|\enspace\@date\par}\vspace{4pt}}
+\makeatother
+\setkomafont{disposition}{\bfseries\color{ink}}
+\RedeclareSectionCommand[beforeskip=16pt plus 3pt minus 2pt, afterskip=4pt]{section}
+\setkomafont{section}{\large}
+
+% Captions and tables
+\setkomafont{caption}{\small}
+\setkomafont{captionlabel}{\small\bfseries}
+\setcapindent{0pt}
+\KOMAoptions{captions=nooneline}
+\AtBeginDocument{\ifdefined\captionsetup\captionsetup{singlelinecheck=false, justification=raggedright}\fi}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{4pt}

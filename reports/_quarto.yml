@@ -1,0 +1,12 @@
+project:
+  type: default
+  render:
+    - price_test_report.qmd
+    - recommendation.qmd
+
+lang: en
+execute:
+  echo: false
+  warning: false
+filters:
+  - box.lua
