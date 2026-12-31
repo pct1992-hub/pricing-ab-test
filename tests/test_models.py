@@ -9,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pricing_test import checks, data, models  # noqa: E402
+from pricing_test import checks, data, models, precision  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -66,3 +66,12 @@ def test_adjusted_bands_undo_the_mix(customers):
     drop = adjusted.iloc[0] - adjusted.iloc[-1]
     assert drop == pytest.approx(0.08, abs=0.02)
     assert t["Mixed Together"].iloc[0] - t["Mixed Together"].iloc[-1] > drop
+
+
+def test_more_offers_above_normal_are_needed_for_a_smaller_bend(customers):
+    d = customers.assign(rate_gap=customers["offer_rate"] - customers["normal_rate"])
+    d.loc[d.index[:500], "rate_gap"] = 1.0 + np.arange(500) % 3
+    big, small = (precision.offers_above_needed(d, b)["offers_above_needed"] for b in (0.02, 0.01))
+    assert small > 3.5 * big
+    now = precision.offers_above_needed(d, 0.02)["detectable_bend_now"]
+    assert precision.offers_above_needed(d, now * 1.0001)["offers_above_needed"] == pytest.approx(500, abs=2)

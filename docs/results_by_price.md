@@ -75,6 +75,22 @@ Risk group came closest. Low-risk customers moved more, though they also apply a
 
 A causal forest, tested on 17,714 held-out customers, didn't find a more price-sensitive group. The difference it predicted didn't appear (0.07 points in the wrong direction, 95% range: -0.36 to 0.51).
 
+## What This Test Could Detect
+
+**It was large enough for the overall answer, but not for each risk group or for price increases.**
+
+- **Overall:** it could reliably detect a change of 1.8 rand per offer for each 1 point cut. The result was 2.2.
+- **Within risk groups:** it could detect only much larger changes, from 9% of average net revenue per 1 point cut for high risk to 18% for low risk.
+- **Price increases:** with 632 offers above normal, it could detect a drop only about 1.5 points steeper than the drop below normal. The table shows how many it would have needed to find smaller differences.
+
+| If Each 1 Point Above Normal Cut Applications by This Much More | Offers Above Normal Needed |
+| --- | --- |
+| 1.0 point | About 1,900 |
+| 0.6 points (close to what the pilot showed) | About 9,800 |
+| 0.3 points (twice the drop seen below normal) | About 83,000 |
+
+"Reliably" means 80% of the time, at 95% confidence. The table treats customers as independent, so those offers would also need to be spread across many branches, not three.
+
 ## Checks
 
 | Check | Result |
