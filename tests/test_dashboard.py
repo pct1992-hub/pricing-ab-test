@@ -50,6 +50,8 @@ def test_no_personal_paths_or_cached_data():
     for p in DASH.rglob("*"):
         if p.is_file() and ".pbi" not in p.parts:
             assert p.suffix not in {".abf", ".pbix"}
+            if p.suffix == ".jpg":
+                continue
             assert not re.search(r"[A-Z]:\\\\?Users", p.read_text(encoding="utf-8")), p
 
 

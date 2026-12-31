@@ -10,6 +10,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DataUrl", "Key Measures", "Risk Group", "Tested Price", "Price Curve", "Demand Curve", "Gain over Normal", "Test Size", "One Point Cut", "Common Mistake", "Balance"]
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table 'Key Measures'
 ref table 'Risk Group'
 ref table 'Tested Price'
@@ -20,4 +22,6 @@ ref table 'Test Size'
 ref table 'One Point Cut'
 ref table 'Common Mistake'
 ref table Balance
+
+ref cultureInfo en-US
 

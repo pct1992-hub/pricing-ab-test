@@ -6,19 +6,43 @@ A Power BI dashboard that presents the results of the loan price test. The [Pric
 
 ## Pages
 
-| Page | What It Shows |
-| --- | --- |
-| Result | Net revenue per offer at each price, the normal price, the highest estimate, and the recommendation |
-| Demand Curve | Share who applied, amount borrowed, and interest at each price |
-| The Common Mistake | The same applications with and without separating risk groups |
-| Test Health | How alike customers were at each price, offers behind each price, and where the test was too small |
-| Method and Limitations | How the test worked, how it was analyzed, limits, credits, and links |
+The pictures show the high risk group. In Power BI, the **Risk Group** buttons switch the charts to low, medium, or high.
+
+### Result
+
+Net revenue per offer at each price, the normal price, the highest estimate, and the recommendation.
+
+![Result page: each 1 point cut in the monthly rate lost 2.20 rand per offer, and no lower price clearly beat the normal price](pictures/1_result.jpg)
+
+### Demand Curve
+
+Share who applied, amount borrowed, and interest at each price.
+
+![Demand Curve page: applications rise only slightly as the price falls, while interest per offer drops](pictures/2_demand_curve.jpg)
+
+### The Common Mistake
+
+The same applications with and without separating risk groups.
+
+![The Common Mistake page: mixing risk groups makes price look almost three times as powerful as it is](pictures/3_the_common_mistake.jpg)
+
+### Test Health
+
+How alike customers were at each price, offers behind each price, and where the test was too small.
+
+![Test Health page: customers looked alike at every price, but each risk group had too few offers to settle the question](pictures/4_test_health.jpg)
+
+### Method and Limitations
+
+How the test worked, how it was analyzed, limits, credits, and links.
+
+![Method and Limitations page](pictures/5_method_and_limitations.jpg)
 
 ## How to Open It
 
 1. Install Power BI Desktop (free, Windows only).
 2. Download this repository and open `dashboard/price_test_results.pbip`.
-3. Select **Refresh**. If Power BI asks how to connect to `raw.githubusercontent.com`, choose **Anonymous**, then **Connect**.
+3. Select **Refresh now** at the top. The file starts empty and loads its data from this repository. If Power BI asks how to connect to `raw.githubusercontent.com`, choose **Anonymous**, then **Connect**.
 
 ## Data
 

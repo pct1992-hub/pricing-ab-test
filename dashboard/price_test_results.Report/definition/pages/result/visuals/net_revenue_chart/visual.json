@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "net_revenue_chart",
   "position": {
     "x": 24,
-    "y": 296,
+    "y": 306,
     "z": 7000,
-    "height": 380,
+    "height": 370,
     "width": 700,
     "tabOrder": 7000
   },
@@ -29,55 +29,6 @@
               "queryRef": "Tested Price.Monthly Rate",
               "nativeQueryRef": "Monthly Rate",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Key Measures"
-                    }
-                  },
-                  "Property": "Net Revenue per Offer"
-                }
-              },
-              "queryRef": "Key Measures.Net Revenue per Offer",
-              "nativeQueryRef": "Net Revenue per Offer",
-              "displayName": "Estimate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Key Measures"
-                    }
-                  },
-                  "Property": "Highest Estimate"
-                }
-              },
-              "queryRef": "Key Measures.Highest Estimate",
-              "nativeQueryRef": "Highest Estimate",
-              "displayName": "Highest Estimate in This Test"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Key Measures"
-                    }
-                  },
-                  "Property": "Normal Price Point"
-                }
-              },
-              "queryRef": "Key Measures.Normal Price Point",
-              "nativeQueryRef": "Normal Price Point",
-              "displayName": "Normal Price"
             }
           ]
         },
@@ -129,6 +80,55 @@
               "displayName": "95% Range of the Gain"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Net Revenue per Offer"
+                }
+              },
+              "queryRef": "Key Measures.Net Revenue per Offer",
+              "nativeQueryRef": "Net Revenue per Offer",
+              "displayName": "Estimate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Highest Estimate"
+                }
+              },
+              "queryRef": "Key Measures.Highest Estimate",
+              "nativeQueryRef": "Highest Estimate",
+              "displayName": "Highest Estimate in This Test"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Normal Price Point"
+                }
+              },
+              "queryRef": "Key Measures.Normal Price Point",
+              "nativeQueryRef": "Normal Price Point",
+              "displayName": "Normal Price"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -146,8 +146,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -220,6 +219,18 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Chart Axis Start"
                 }
               }
             }

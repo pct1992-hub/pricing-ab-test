@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "balance_chart",
   "position": {
     "x": 24,
@@ -67,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -290,6 +289,13 @@
                 }
               }
             },
+            "barBorderSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
             "markerShow": {
               "expr": {
                 "Literal": {
@@ -338,7 +344,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All 14 ranges include zero, and no difference is larger than 0.003 standard deviations. Black lines are 95% ranges.'"
+                  "Value": "'Black lines are 95% ranges. All 14 include zero, and every difference is under 0.003.'"
                 }
               }
             }

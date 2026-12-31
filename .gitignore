@@ -15,5 +15,4 @@ __pycache__/
 Pricing AB Test Project Context Brief.md
 
 # Power BI: settings and cached data that Power BI Desktop makes on each computer
-**/.pbi/localSettings.json
-**/.pbi/cache.abf
+**/.pbi/

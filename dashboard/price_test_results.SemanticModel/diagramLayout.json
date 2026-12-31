@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 932.05898497531052,
+            "y": 384.18031230787415
+          },
+          "nodeIndex": "Key Measures",
+          "nodeLineageTag": "be406111-8477-5bb2-b7df-9ba25b58ee47",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1216.0589849753105,
+            "y": 422.18031230787415
+          },
+          "nodeIndex": "Balance",
+          "nodeLineageTag": "436678db-7d71-55c9-b4dc-510a5c117727",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1500.0589849753105,
+            "y": 410.18031230787415
+          },
+          "nodeIndex": "Common Mistake",
+          "nodeLineageTag": "92ad9b5e-d827-5eca-860d-68a61a2323e5",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 698.05898497531064,
+            "y": 178.8237750753525
+          },
+          "nodeIndex": "Demand Curve",
+          "nodeLineageTag": "d0e49ad7-3fb7-5c38-ab66-d4150848f88e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 173.514821482645,
+            "y": 818.36062461574829
+          },
+          "nodeIndex": "Gain over Normal",
+          "nodeLineageTag": "c11993d5-fe3e-5ed4-a055-205e99c70630",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1784.0589849753105,
+            "y": 410.18031230787415
+          },
+          "nodeIndex": "One Point Cut",
+          "nodeLineageTag": "a963b8c4-fc7b-5655-ae17-8ecb632cd8b2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 493.36551446836768
+          },
+          "nodeIndex": "Price Curve",
+          "nodeLineageTag": "214fbc1a-77b2-5f5b-8184-271dc02c9e6b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.95329816364392,
+            "y": 177.51327053350076
+          },
+          "nodeIndex": "Risk Group",
+          "nodeLineageTag": "141bdccf-79ab-5844-b26f-599797056c8f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 493.83048485276049,
+            "y": -50
+          },
+          "nodeIndex": "Test Size",
+          "nodeLineageTag": "ed077b81-86ab-5890-9779-ee86dc23fd54",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 419.52037840236926,
+            "y": 663.02225655835264
+          },
+          "nodeIndex": "Tested Price",
+          "nodeLineageTag": "28254cbe-7e14-5819-b1da-d8461759f183",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

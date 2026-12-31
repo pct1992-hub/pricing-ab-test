@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "loan_size_chart",
   "position": {
     "x": 440,
-    "y": 180,
+    "y": 188,
     "z": 5000,
-    "height": 252,
+    "height": 244,
     "width": 400,
     "tabOrder": 5000
   },
@@ -67,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

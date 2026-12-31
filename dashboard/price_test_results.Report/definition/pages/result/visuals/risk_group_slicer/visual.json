@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "risk_group_slicer",
   "position": {
     "x": 24,
     "y": 230,
     "z": 6000,
-    "height": 58,
-    "width": 420,
+    "height": 66,
+    "width": 700,
     "tabOrder": 6000
   },
   "visual": {
@@ -157,7 +157,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#45484d'"
                     }
                   }
                 }
@@ -171,13 +171,6 @@
                       "Value": "'#ffffff'"
                     }
                   }
-                }
-              }
-            },
-            "outline": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Frame'"
                 }
               }
             }
@@ -219,28 +212,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "6L"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "8L"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "12L"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "12L"
                 }
               }
             }

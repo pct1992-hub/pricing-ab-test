@@ -87,3 +87,4 @@ table 'Price Curve'
 				    Typed
 
 	annotation PBI_ResultType = Table
+
