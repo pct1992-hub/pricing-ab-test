@@ -131,6 +131,7 @@ def render() -> None:
         tiles = st.container(horizontal=True)
         tiles.metric("Customers for Each Price", f"{plan['needed']:,}", border=True)
         tiles.metric("Customers in Total", f"{plan['total']:,}", border=True)
+        tiles = st.container(horizontal=True)  # a second row, so the four tiles sit two by two
         tiles.metric("Full Weeks", f"{plan['weeks']:,}", border=True)
         tiles.metric("Most Profit at Risk", ui.money(plan["at_risk"], 0), border=True,
                  help="The most the test could cost you over the full weeks, compared with charging everyone the current price. "

@@ -21,17 +21,15 @@ def _inputs() -> dict:
     st.caption("The numbers filled in are a made-up example. Replace them with your own.")
     count = st.segmented_control("Number of Prices Tested", [2, 3, 4, 5], key="read_count", required=True,
                                  help="How many prices customers were offered, counting the current one.")
+    st.caption("For each group, enter the price it was offered, how many customers were offered it (including people who didn't buy), and how many bought.")
     prices, customers, buyers = [], [], []
     for i in range(count):
         with st.container(border=True):
             st.markdown("**Current Price**" if i == 0 else f"**Tested Price {i}**")
             a, b, c = st.columns(3)
-            prices.append(a.number_input("Price (\\$)", 0.01, 1e7, step=1.0, format="%.2f", key=f"read_price_{i}",
-                                         help="The price this group was offered."))
-            customers.append(b.number_input("Customers", 1, 1_000_000_000, step=100, key=f"read_customers_{i}",
-                                            help="Everyone who was offered this price, including people who didn't buy."))
-            buyers.append(c.number_input("Buyers", 0, 1_000_000_000, step=10, key=f"read_buyers_{i}",
-                                         help="How many of those customers bought."))
+            prices.append(a.number_input("Price (\\$)", 0.01, 1e7, step=1.0, format="%.2f", key=f"read_price_{i}"))
+            customers.append(b.number_input("Customers", 1, 1_000_000_000, step=100, key=f"read_customers_{i}"))
+            buyers.append(c.number_input("Buyers", 0, 1_000_000_000, step=10, key=f"read_buyers_{i}"))
     a, b = st.columns(2)
     cost = a.number_input("Unit Cost (\\$)", 0.0, 1e7, step=1.0, format="%.2f", key="read_cost",
                           help="What one more sale costs you, such as the product, shipping, and payment fees.")
