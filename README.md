@@ -29,7 +29,7 @@ In 2003, a consumer lender in South Africa mailed loan offers to 53,810 past cus
 | --- | --- |
 | [Live App](https://pct1992-pricing-ab-test.streamlit.app) | Price Test Planner, built with Streamlit |
 | [One-Page Recommendation](reports/one_page_recommendation.pdf) | Written for a head of pricing (PDF) |
-| [Full Report](https://pct1992-hub.github.io/pricing-ab-test/reports/price_test_report.html) | Findings, method, and limitations, as a web page. Also as a [PDF](reports/price_test_report.pdf) |
+| [Full Report](reports/price_test_report.pdf) | Findings, method, and limitations (PDF) |
 | [Dashboard](dashboard/README.md) | Five Power BI pages, with pictures and steps to open the file |
 | [Analysis Plan](analysis_plan.md) | Measures, methods, and decision rule, saved before any result was calculated by price |
 | [Data and Design Checks](docs/data_and_design_checks.md) | What each column means, and whether the test was sound |
