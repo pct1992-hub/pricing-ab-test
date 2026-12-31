@@ -1,0 +1,15 @@
+# Customer-level data must never be committed.
+data/raw/
+data/interim/
+*.dta
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Private working notes
+Pricing AB Test Project Context Brief.md
