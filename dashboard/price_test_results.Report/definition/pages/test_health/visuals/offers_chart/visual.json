@@ -3,11 +3,11 @@
   "name": "offers_chart",
   "position": {
     "x": 640,
-    "y": 164,
-    "z": 4000,
-    "height": 216,
+    "y": 180,
+    "z": 5000,
+    "height": 192,
     "width": 616,
-    "tabOrder": 4000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredColumnChart",

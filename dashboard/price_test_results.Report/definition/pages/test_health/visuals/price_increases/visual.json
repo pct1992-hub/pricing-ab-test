@@ -3,11 +3,11 @@
   "name": "price_increases",
   "position": {
     "x": 640,
-    "y": 580,
-    "z": 6000,
-    "height": 96,
+    "y": 572,
+    "z": 7000,
+    "height": 104,
     "width": 616,
-    "tabOrder": 6000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "textbox",

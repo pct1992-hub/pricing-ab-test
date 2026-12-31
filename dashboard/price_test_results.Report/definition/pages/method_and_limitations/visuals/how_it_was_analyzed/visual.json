@@ -3,11 +3,11 @@
   "name": "how_it_was_analyzed",
   "position": {
     "x": 440,
-    "y": 96,
-    "z": 3000,
-    "height": 580,
+    "y": 112,
+    "z": 4000,
+    "height": 564,
     "width": 400,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",

@@ -3,11 +3,11 @@
   "name": "applied_chart",
   "position": {
     "x": 24,
-    "y": 160,
-    "z": 3000,
-    "height": 280,
+    "y": 180,
+    "z": 4000,
+    "height": 252,
     "width": 400,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "lineChart",

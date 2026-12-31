@@ -3,11 +3,11 @@
   "name": "page_title",
   "position": {
     "x": 18,
-    "y": 10,
-    "z": 0,
-    "height": 76,
-    "width": 900,
-    "tabOrder": 0
+    "y": 44,
+    "z": 2000,
+    "height": 68,
+    "width": 1244,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",

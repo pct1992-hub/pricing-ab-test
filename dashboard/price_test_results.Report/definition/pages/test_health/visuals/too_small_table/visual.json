@@ -3,11 +3,11 @@
   "name": "too_small_table",
   "position": {
     "x": 640,
-    "y": 392,
-    "z": 5000,
-    "height": 176,
+    "y": 382,
+    "z": 6000,
+    "height": 180,
     "width": 616,
-    "tabOrder": 5000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",

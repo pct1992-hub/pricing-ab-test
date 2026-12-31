@@ -3,11 +3,11 @@
   "name": "risk_group_slicer",
   "position": {
     "x": 640,
-    "y": 96,
-    "z": 3000,
+    "y": 112,
+    "z": 4000,
     "height": 58,
     "width": 420,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",

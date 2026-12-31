@@ -3,11 +3,11 @@
   "name": "what_this_means",
   "position": {
     "x": 740,
-    "y": 438,
-    "z": 8000,
-    "height": 238,
+    "y": 446,
+    "z": 9000,
+    "height": 230,
     "width": 516,
-    "tabOrder": 8000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",

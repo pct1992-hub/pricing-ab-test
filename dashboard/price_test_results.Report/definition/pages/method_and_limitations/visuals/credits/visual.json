@@ -3,11 +3,11 @@
   "name": "credits",
   "position": {
     "x": 18,
-    "y": 682,
-    "z": 5000,
-    "height": 34,
+    "y": 680,
+    "z": 6000,
+    "height": 38,
     "width": 1244,
-    "tabOrder": 5000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Experiment and data: Dean Karlan and Jonathan Zinman. Analysis and dashboard: Peter Thompson. Net revenue is interest minus past-due amounts, so it isn't profit. About 7 rand equaled 1 US dollar in 2003.",
+                    "value": "Experiment and data: Dean Karlan and Jonathan Zinman. Analysis and dashboard: Peter Thompson. Net revenue is interest minus past-due amounts, so it isn't profit. About 7 rand equaled 1 US dollar in 2003. If the live app is asleep, select the button on its page to wake it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "8.5pt",
                       "color": "#666666"
                     }
                   }

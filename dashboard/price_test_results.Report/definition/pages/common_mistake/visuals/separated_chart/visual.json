@@ -3,11 +3,11 @@
   "name": "separated_chart",
   "position": {
     "x": 648,
-    "y": 96,
-    "z": 3000,
-    "height": 340,
+    "y": 112,
+    "z": 4000,
+    "height": 330,
     "width": 608,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "lineChart",

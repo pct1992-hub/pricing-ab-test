@@ -185,7 +185,7 @@
               }
             },
             "gridHorizontalWeight": 1,
-            "rowPadding": 4,
+            "rowPadding": 2,
             "outlineColor": {
               "solid": {
                 "color": "#e7e7e7"

@@ -3,11 +3,11 @@
   "name": "decision_table",
   "position": {
     "x": 740,
-    "y": 208,
-    "z": 7000,
-    "height": 218,
+    "y": 220,
+    "z": 8000,
+    "height": 216,
     "width": 516,
-    "tabOrder": 7000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "tableEx",

@@ -3,11 +3,11 @@
   "name": "net_revenue_chart",
   "position": {
     "x": 24,
-    "y": 276,
-    "z": 6000,
-    "height": 400,
+    "y": 288,
+    "z": 7000,
+    "height": 388,
     "width": 700,
-    "tabOrder": 6000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
