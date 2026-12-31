@@ -76,6 +76,23 @@ def _design_matrix(df: pd.DataFrame) -> np.ndarray:
     return np.column_stack(cols)
 
 
+def characteristics_as_controls(df: pd.DataFrame, cell: str = "compare_group") -> pd.DataFrame:
+    """The characteristics as extra controls, without columns that repeat each other or the groups."""
+    x = _design_matrix(df)
+    codes, cells = pd.factorize(df[cell])
+    keep, basis = [], np.empty((len(df), 0))
+    for j in range(x.shape[1]):
+        v = _within(x[:, j], codes, len(cells))
+        size = np.linalg.norm(v)
+        if size > 1e-8:
+            v = v - basis @ (basis.T @ v)
+        if size > 1e-8 and np.linalg.norm(v) > 1e-6 * size:
+            keep.append(j)
+            basis = np.column_stack([basis, v / np.linalg.norm(v)])
+    z = x[:, keep]
+    return pd.DataFrame((z - z.mean(0)) / z.std(0), index=df.index).add_prefix("z")
+
+
 def joint_test(
     df: pd.DataFrame, rate: str = "offer_rate", cell: str = "cell", draws: int = 2000, seed: int = 20261230
 ) -> dict:

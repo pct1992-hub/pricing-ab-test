@@ -106,3 +106,5 @@ One causal forest will then look for other differences, using two-thirds of cust
 ## Changes to This Plan
 
 Any change after approval will be listed here with its date and reason, and labeled in the report.
+
+- **December 31, 2026:** Added a second look at the published estimate for offers above normal, after the planned bend test found no clear bend. It's exploratory and doesn't affect the decision rule.
