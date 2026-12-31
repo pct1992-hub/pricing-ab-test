@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pricing_test import balance, charts, checks, data, models, replicate  # noqa: E402
+from pricing_test import balance, charts, checks, data, models, precision, replicate  # noqa: E402
 
 RAW = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "raw"
 OUT, FIG = ROOT / "data" / "processed", ROOT / "figures"
@@ -119,6 +119,10 @@ def main() -> None:
         sd = (part["net_base"] - part.groupby("compare_group")["net_base"].transform("mean")).std()
         bar = rule.set_index("risk_group").loc[risk.title(), "bar"]
         s[f"offers_per_price_to_settle_{risk}"] = round(2 * ((1.959964 + 0.841621) * sd / bar) ** 2)
+
+    s["detectable_per_point"] = {"all": precision.detectable_change(rev, 1.0)["detectable_change"], **{
+        r: precision.detectable_change(rev[rev["risk"] == r], 1.0)["share_of_average"] for r in data.RISK_ORDER}}
+    s["offers_above_needed"] = [precision.offers_above_needed(df, b) for b in (0.010, 0.006, 0.003)]
 
     (OUT / "summary.json").write_text(json.dumps(s, indent=1, default=lambda v: np.asarray(v).tolist()))
     print("\n", json.dumps(s, indent=1, default=lambda v: np.asarray(v).tolist()))

@@ -160,5 +160,31 @@
  },
  "offers_per_price_to_settle_LOW": 23293,
  "offers_per_price_to_settle_MEDIUM": 58698,
- "offers_per_price_to_settle_HIGH": 126226
+ "offers_per_price_to_settle_HIGH": 126226,
+ "detectable_per_point": {
+  "all": 1.7615846632990677,
+  "LOW": 0.18474872004376688,
+  "MEDIUM": 0.17208488123217494,
+  "HIGH": 0.08813423342276668
+ },
+ "offers_above_needed": [
+  {
+   "offers_above_now": 632,
+   "detectable_bend_now": 0.015231275811489859,
+   "bend": 0.01,
+   "offers_above_needed": 1889
+  },
+  {
+   "offers_above_now": 632,
+   "detectable_bend_now": 0.015231275811489859,
+   "bend": 0.006,
+   "offers_above_needed": 9822
+  },
+  {
+   "offers_above_now": 632,
+   "detectable_bend_now": 0.015231275811489859,
+   "bend": 0.003,
+   "offers_above_needed": 82689
+  }
+ ]
 }
