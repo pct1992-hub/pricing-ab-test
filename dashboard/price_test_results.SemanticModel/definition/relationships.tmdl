@@ -1,0 +1,4 @@
+relationship c6b30827-fe94-5d21-a552-7f58cde93772
+	fromColumn: 'Price Curve'.'Risk Group'
+	toColumn: 'Risk Group'.'Risk Group'
+

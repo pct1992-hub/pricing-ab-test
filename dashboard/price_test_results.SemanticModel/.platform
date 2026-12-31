@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Price Test Results"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "464f93c1-782f-5c92-8ab2-8fbd907512bd"
+  }
+}

@@ -1,0 +1,88 @@
+/// What each 1 point cut in the monthly rate changed, over all risk groups. The source gives the effect of an increase, so the signs are flipped here.
+table 'One Point Cut'
+	lineageTag: a963b8c4-fc7b-5655-ae17-8ecb632cd8b2
+
+	column Measure
+		dataType: string
+		lineageTag: 016dab0e-3957-5576-bc39-6bb83203ccb9
+		summarizeBy: none
+		sourceColumn: Measure
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		lineageTag: 47758c48-08ff-56d4-b4cb-5a216496eb7b
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	column Unit
+		dataType: string
+		isHidden
+		lineageTag: 09e299eb-d56b-54f9-bc87-2ef473c57d7b
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = User
+
+	column Kind
+		dataType: string
+		isHidden
+		lineageTag: 9b990a92-f18d-593c-93f2-ca8b41efcbc1
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = User
+
+	column Change
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 762359c5-f644-5de9-b793-bdbd403e21cb
+		summarizeBy: none
+		sourceColumn: Change
+
+		annotation SummarizationSetBy = User
+
+	column Low
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 668164ca-f399-5993-becb-4664df39c54c
+		summarizeBy: none
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = User
+
+	column High
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 270df3f2-6a00-5e0e-a0eb-caa8eab7a7fe
+		summarizeBy: none
+		sourceColumn: High
+
+		annotation SummarizationSetBy = User
+
+	partition 'One Point Cut' = m
+		mode: import
+		source =
+				let
+				    Summary = Json.Document(Web.Contents(DataUrl, [RelativePath = "summary.json"])),
+				    Rows = #table(type table [#"Sort Order" = Int64.Type, Key = text, Measure = text, Unit = text, Kind = text, Scale = number], {
+				        {1, "applied", "Share Who Applied", "points", "Main", 100},
+				        {2, "borrowed", "Share Who Borrowed", "points", "Main", 100},
+				        {3, "loansize", "Amount Borrowed per Offer", "rand", "Main", 1},
+				        {4, "interest", "Interest per Offer", "rand", "Main", 1},
+				        {5, "past_due", "Past Due per Offer", "rand", "Main", 1},
+				        {6, "net_base", "Net Revenue per Offer", "rand", "Main", 1},
+				        {7, "applied_mixed", "Share Who Applied, Everyone Mixed Together", "points", "Mistake", 100}}),
+				    Change = Table.AddColumn(Rows, "Change", each -[Scale] * Record.Field(Record.Field(Summary, [Key]), "effect"), type number),
+				    Low = Table.AddColumn(Change, "Low", each -[Scale] * Record.Field(Record.Field(Summary, [Key]), "upper"), type number),
+				    High = Table.AddColumn(Low, "High", each -[Scale] * Record.Field(Record.Field(Summary, [Key]), "lower"), type number),
+				    Kept = Table.RemoveColumns(High, {"Key", "Scale"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

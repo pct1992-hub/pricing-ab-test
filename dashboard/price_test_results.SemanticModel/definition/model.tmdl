@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataUrl", "Key Measures", "Risk Group", "Price Curve", "One Point Cut", "Common Mistake", "Balance"]
+
+ref table 'Key Measures'
+ref table 'Risk Group'
+ref table 'Price Curve'
+ref table 'One Point Cut'
+ref table 'Common Mistake'
+ref table Balance
+

@@ -1,0 +1,155 @@
+/// One row per risk group and tested price, every 0.25 points. Grouped estimates only, no customer records.
+table 'Price Curve'
+	lineageTag: 214fbc1a-77b2-5f5b-8184-271dc02c9e6b
+
+	column 'Risk Group'
+		dataType: string
+		isHidden
+		lineageTag: 1f14a81a-5805-58b7-9a95-cb8c6d80f228
+		summarizeBy: none
+		sourceColumn: Risk Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Monthly Rate'
+		dataType: double
+		formatString: 0.00\%
+		lineageTag: 1f1e2194-c2e9-57f6-8a04-bdccd1318b80
+		summarizeBy: none
+		sourceColumn: Monthly Rate
+
+		annotation SummarizationSetBy = User
+
+	column Applied
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 679f3b5d-5bf5-5af5-90e2-7137019a5168
+		summarizeBy: none
+		sourceColumn: Applied
+
+		annotation SummarizationSetBy = User
+
+	column 'Applied Low'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c37ca32e-e15e-59d5-9a86-9da8ad0435ba
+		summarizeBy: none
+		sourceColumn: Applied Low
+
+		annotation SummarizationSetBy = User
+
+	column 'Applied High'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: af415c3f-005d-5e36-90d2-644d2ce38f33
+		summarizeBy: none
+		sourceColumn: Applied High
+
+		annotation SummarizationSetBy = User
+
+	column Interest
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 68b74b12-e11b-54ce-88c4-90d57be87ed7
+		summarizeBy: none
+		sourceColumn: Interest
+
+		annotation SummarizationSetBy = User
+
+	column 'Past Due'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 389a33d9-4fa5-5832-9aaf-38c7cd91fae5
+		summarizeBy: none
+		sourceColumn: Past Due
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Size'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 835576eb-1b5c-5cb4-a58b-57b6bdf8001e
+		summarizeBy: none
+		sourceColumn: Loan Size
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Revenue'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bb5c7b1c-9a1a-534b-9d08-352f3ebd0527
+		summarizeBy: none
+		sourceColumn: Net Revenue
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Revenue Low'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: fe24eea0-7e13-537d-bd61-76c1ef8b494c
+		summarizeBy: none
+		sourceColumn: Net Revenue Low
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Revenue High'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a4cd445d-f33c-55f6-b118-88197ce14b95
+		summarizeBy: none
+		sourceColumn: Net Revenue High
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain over Normal'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5fafa3ae-64cb-54b9-b020-3eb95dff2565
+		summarizeBy: none
+		sourceColumn: Gain over Normal
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain Low'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bac829f9-cb44-542c-8cc0-827186af9171
+		summarizeBy: none
+		sourceColumn: Gain Low
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain High'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 726be631-57cc-5ddf-b5b2-d92c49ec0652
+		summarizeBy: none
+		sourceColumn: Gain High
+
+		annotation SummarizationSetBy = User
+
+	column 'Offers Nearby'
+		dataType: int64
+		formatString: #,0
+		lineageTag: c05dcc0d-8f74-5c16-ba35-3150667f85d3
+		summarizeBy: none
+		sourceColumn: Offers Nearby
+
+		annotation SummarizationSetBy = User
+
+	partition 'Price Curve' = m
+		mode: import
+		source =
+				let
+				    Demand = Table.RenameColumns(Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "demand_curve.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {{"estimate", "Applied"}, {"lower", "Applied Low"}, {"upper", "Applied High"}, {"offers_within_0.25", "Offers Nearby"}}),
+				    Revenue = Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "revenue.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Gains = Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "gain_over_normal_price.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    WithRevenue = Table.ExpandTableColumn(Table.NestedJoin(Demand, {"risk_group", "rate"}, Revenue, {"risk_group", "rate"}, "r", JoinKind.LeftOuter), "r", {"revenue", "losses", "loan_size", "net_revenue", "lower", "upper"}, {"Interest", "Past Due", "Loan Size", "Net Revenue", "Net Revenue Low", "Net Revenue High"}),
+				    // The normal price has no gain over itself, so its gain stays blank.
+				    WithGains = Table.ExpandTableColumn(Table.NestedJoin(WithRevenue, {"risk_group", "rate"}, Gains, {"risk_group", "rate"}, "g", JoinKind.LeftOuter), "g", {"gain", "lower", "upper"}, {"Gain over Normal", "Gain Low", "Gain High"}),
+				    Named = Table.RenameColumns(WithGains, {{"risk_group", "Risk Group"}, {"rate", "Monthly Rate"}}),
+				    Typed = Table.TransformColumnTypes(Named, {{"Risk Group", type text}, {"Monthly Rate", type number}, {"Applied", type number}, {"Applied Low", type number}, {"Applied High", type number}, {"Interest", type number}, {"Past Due", type number}, {"Loan Size", type number}, {"Net Revenue", type number}, {"Net Revenue Low", type number}, {"Net Revenue High", type number}, {"Gain over Normal", type number}, {"Gain Low", type number}, {"Gain High", type number}, {"Offers Nearby", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

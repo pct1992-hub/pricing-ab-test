@@ -1,0 +1,6 @@
+/// Folder with the grouped result tables, on GitHub. Holds no customer records.
+expression DataUrl = "https://raw.githubusercontent.com/pct1992-hub/pricing-ab-test/main/data/processed/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 03b4086e-825e-5a68-a606-9d587ead9cc9
+
+	annotation PBI_ResultType = Text
+

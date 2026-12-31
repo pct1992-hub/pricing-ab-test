@@ -1,0 +1,167 @@
+/// One row per risk group: its normal price, the decision rule's verdict, and the size of the test.
+table 'Risk Group'
+	lineageTag: 141bdccf-79ab-5844-b26f-599797056c8f
+
+	column 'Risk Group'
+		dataType: string
+		isKey
+		lineageTag: 7a8def1d-64e2-56df-a229-484d3d82b551
+		summarizeBy: none
+		sourceColumn: Risk Group
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		lineageTag: e6eeea7b-e1e7-5ad1-b6c3-51ceba3d4a04
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Normal Price'
+		dataType: double
+		formatString: 0.00\%
+		lineageTag: 94b66f62-a47b-52dc-aefe-8017d4e56268
+		summarizeBy: none
+		sourceColumn: Normal Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Revenue at Normal Price'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 29b1680f-8f0d-5564-8710-f582f04ac5a4
+		summarizeBy: none
+		sourceColumn: Net Revenue at Normal Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain Needed'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1f88743b-dc57-5c10-9d72-a93984ef0bb6
+		summarizeBy: none
+		sourceColumn: Gain Needed
+
+		annotation SummarizationSetBy = User
+
+	column 'Highest Estimate Price'
+		dataType: double
+		formatString: 0.00\%
+		lineageTag: 95f8d051-1cd2-5d82-a0f6-cee5cb57fc0a
+		summarizeBy: none
+		sourceColumn: Highest Estimate Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Best Lower Price'
+		dataType: double
+		formatString: 0.00\%
+		lineageTag: 007b094a-fe3a-59f6-9ebd-ff05ddf7a05d
+		summarizeBy: none
+		sourceColumn: Best Lower Price
+
+		annotation SummarizationSetBy = User
+
+	column Gain
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5d1d4993-6779-52d7-983e-4619fc364ec1
+		summarizeBy: none
+		sourceColumn: Gain
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain Low'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8fce4af6-57d2-5fbd-9525-923ffa007f77
+		summarizeBy: none
+		sourceColumn: Gain Low
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain High'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 20ac5c3e-aa45-5947-91ef-762f50577f2d
+		summarizeBy: none
+		sourceColumn: Gain High
+
+		annotation SummarizationSetBy = User
+
+	column Verdict
+		dataType: string
+		lineageTag: 4b685cd4-ac4f-52d4-ad8f-452d7e9507d1
+		summarizeBy: none
+		sourceColumn: Verdict
+
+		annotation SummarizationSetBy = User
+
+	column 'Average Rate Offered'
+		dataType: double
+		formatString: 0.00\%
+		lineageTag: 4cb669f8-563b-588c-9996-f8280cfb65ac
+		summarizeBy: none
+		sourceColumn: Average Rate Offered
+
+		annotation SummarizationSetBy = User
+
+	column 'Share Who Applied'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a5971b2c-12aa-568b-ac82-61252d3b6bc7
+		summarizeBy: none
+		sourceColumn: Share Who Applied
+
+		annotation SummarizationSetBy = User
+
+	column 'Offers Used'
+		dataType: int64
+		formatString: #,0
+		lineageTag: b6bfa6c4-61e3-59a3-9595-bc97c5fbb3f4
+		summarizeBy: none
+		sourceColumn: Offers Used
+
+		annotation SummarizationSetBy = User
+
+	column 'Smallest Detectable Change'
+		dataType: double
+		formatString: 0%
+		lineageTag: a4e3d8da-b65a-5121-a7d8-0d86c7e549eb
+		summarizeBy: none
+		sourceColumn: Smallest Detectable Change
+
+		annotation SummarizationSetBy = User
+
+	column 'Offers Needed per Price'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1a6d0a42-bbe5-51ff-8b90-56a3464e4ef5
+		summarizeBy: none
+		sourceColumn: Offers Needed per Price
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risk Group' = m
+		mode: import
+		source =
+				let
+				    Rule = Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "decision_rule.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Summary = Json.Document(Web.Contents(DataUrl, [RelativePath = "summary.json"])),
+				    // Average rate and share who applied, from docs/data_and_design_checks.md in the same repository.
+				    Facts = #table(type table [Group = text, Order = Int64.Type, Rate = number, Applied = number], {{"Low", 1, 5.95, 0.178}, {"Medium", 2, 7.35, 0.174}, {"High", 3, 8.42, 0.060}}),
+				    Joined = Table.ExpandTableColumn(Table.NestedJoin(Rule, {"risk_group"}, Facts, {"Group"}, "Facts", JoinKind.Inner), "Facts", {"Order", "Rate", "Applied"}),
+				    Used = Table.AddColumn(Joined, "Offers Used", each Record.Field(Record.Field(Summary, "net_" & Text.Upper([risk_group])), "offers")),
+				    Detect = Table.AddColumn(Used, "Smallest Detectable Change", each Record.Field(Summary[detectable_per_point], Text.Upper([risk_group]))),
+				    Needed = Table.AddColumn(Detect, "Offers Needed per Price", each Record.Field(Summary, "offers_per_price_to_settle_" & Text.Upper([risk_group]))),
+				    Named = Table.RenameColumns(Needed, {{"risk_group", "Risk Group"}, {"Order", "Sort Order"}, {"normal_rate", "Normal Price"}, {"net_at_normal", "Net Revenue at Normal Price"}, {"bar", "Gain Needed"}, {"top_price", "Highest Estimate Price"}, {"best_lower_price", "Best Lower Price"}, {"gain", "Gain"}, {"lower", "Gain Low"}, {"upper", "Gain High"}, {"verdict", "Verdict"}, {"Rate", "Average Rate Offered"}, {"Applied", "Share Who Applied"}}),
+				    Kept = Table.RemoveColumns(Named, {"gain_half_losses", "gain_double_losses"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"Risk Group", type text}, {"Sort Order", Int64.Type}, {"Normal Price", type number}, {"Net Revenue at Normal Price", type number}, {"Gain Needed", type number}, {"Highest Estimate Price", type number}, {"Best Lower Price", type number}, {"Gain", type number}, {"Gain Low", type number}, {"Gain High", type number}, {"Verdict", type text}, {"Average Rate Offered", type number}, {"Share Who Applied", type number}, {"Offers Used", Int64.Type}, {"Smallest Detectable Change", type number}, {"Offers Needed per Price", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,79 @@
+/// Share who applied by price band, with everyone mixed together and within risk group and mailing.
+table 'Common Mistake'
+	lineageTag: 92ad9b5e-d827-5eca-860d-68a61a2323e5
+
+	column 'Price Band'
+		dataType: string
+		lineageTag: c3168be3-e437-5339-955f-f9897a4b7613
+		summarizeBy: none
+		sourceColumn: Price Band
+		sortByColumn: 'Band Start'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Start'
+		dataType: int64
+		isHidden
+		lineageTag: 4383a0ab-d4be-5b9a-8994-7a4fcc7de3ef
+		summarizeBy: none
+		sourceColumn: Band Start
+
+		annotation SummarizationSetBy = User
+
+	column Method
+		dataType: string
+		lineageTag: 422055e1-2efe-5895-973f-f1a41c75e8c2
+		summarizeBy: none
+		sourceColumn: Method
+
+		annotation SummarizationSetBy = User
+
+	column Applied
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8e94db4a-6e94-56ef-aed6-14f72dad6326
+		summarizeBy: none
+		sourceColumn: Applied
+
+		annotation SummarizationSetBy = User
+
+	column 'Applied Low'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 34eba18b-8ac5-5a3c-8cec-2dfcba520c25
+		summarizeBy: none
+		sourceColumn: Applied Low
+
+		annotation SummarizationSetBy = User
+
+	column 'Applied High'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 19e31bfe-558f-5ff2-9a5c-97e30c7a9ac7
+		summarizeBy: none
+		sourceColumn: Applied High
+
+		annotation SummarizationSetBy = User
+
+	column Offers
+		dataType: int64
+		formatString: #,0
+		lineageTag: c14604ce-6d54-5699-8650-c6bec70a5362
+		summarizeBy: none
+		sourceColumn: Offers
+
+		annotation SummarizationSetBy = User
+
+	partition 'Common Mistake' = m
+		mode: import
+		source =
+				let
+				    Source = Table.RenameColumns(Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "naive_vs_adjusted.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {{"rate", "Band"}, {"method", "Method"}, {"application_rate", "Applied"}, {"lower", "Applied Low"}, {"upper", "Applied High"}, {"offers", "Offers"}}),
+				    Start = Table.AddColumn(Source, "Band Start", each Text.BeforeDelimiter([Band], " ")),
+				    Label = Table.AddColumn(Start, "Price Band", each Text.Replace([Band], "to under", "to")),
+				    Kept = Table.RemoveColumns(Label, {"Band"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"Price Band", type text}, {"Method", type text}, {"Applied", type number}, {"Applied Low", type number}, {"Applied High", type number}, {"Band Start", Int64.Type}, {"Offers", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

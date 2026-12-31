@@ -1,0 +1,228 @@
+/// Every number and label the pages show.
+table 'Key Measures'
+	lineageTag: be406111-8477-5bb2-b7df-9ba25b58ee47
+
+	/// Interest minus the average amount past due, in rand per letter sent.
+	measure 'Net Revenue per Offer' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Net Revenue]))
+		formatString: #,0.0
+		lineageTag: 0a1d4f10-6552-529d-98d7-cbe48fefd87e
+
+	/// Lower end of the 95% range.
+	measure 'Net Revenue Low' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Net Revenue Low]))
+		formatString: #,0.0
+		lineageTag: 62897f4f-f8da-5716-be73-c43520ac9bf1
+
+	/// Upper end of the 95% range.
+	measure 'Net Revenue High' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Net Revenue High]))
+		formatString: #,0.0
+		lineageTag: 4be24d0f-3bbb-5023-9473-d754d7ad6406
+
+	/// Net revenue at the tested price with the highest estimate, blank elsewhere. Marks one point on the chart.
+	measure 'Highest Estimate' =
+			IF(SELECTEDVALUE('Price Curve'[Monthly Rate]) = SELECTEDVALUE('Risk Group'[Highest Estimate Price]), [Net Revenue per Offer])
+		formatString: #,0.0
+		lineageTag: 7722432b-b408-518c-bfa0-b38c6a4a65b9
+
+	/// Net revenue at the normal price, blank elsewhere. Marks one point on the chart.
+	measure 'Normal Price Point' =
+			IF(SELECTEDVALUE('Price Curve'[Monthly Rate]) = SELECTEDVALUE('Risk Group'[Normal Price]), [Net Revenue per Offer])
+		formatString: #,0.0
+		lineageTag: f4fea9af-9825-5eb2-91cd-c7cc1252eeac
+
+	/// The 95% range as text, for tooltips.
+	measure 'Net Revenue Range' =
+			IF(NOT ISBLANK([Net Revenue per Offer]), FORMAT([Net Revenue Low], "#,0.0") & " to " & FORMAT([Net Revenue High], "#,0.0"))
+		lineageTag: 6c05552e-3e55-5c8f-878e-d8c311903d3d
+
+	/// Net revenue per offer compared with the group's normal price.
+	measure 'Gain over Normal Price' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Gain over Normal]))
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 89d9db74-0930-54ab-9f85-4c518e7257fc
+
+	/// The 95% range of the gain, widened because every price was checked.
+	measure 'Gain over Normal Price Range' =
+			VAR lo = IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Gain Low]))
+			VAR hi = IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Gain High]))
+			RETURN IF(NOT ISBLANK(lo), FORMAT(lo, "+0.0;-0.0;0.0") & " to " & FORMAT(hi, "+0.0;-0.0;0.0"))
+		lineageTag: 9c8f2e8a-2b29-5468-bdaf-a954d06152ec
+
+	/// Estimated share of customers who applied.
+	measure 'Share Applied' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Applied]))
+		formatString: 0.0%
+		lineageTag: 1b5a91dc-e342-5b52-967d-967f01ddbdb4
+
+	/// Lower end of the 95% range.
+	measure 'Share Applied Low' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Applied Low]))
+		formatString: 0.0%
+		lineageTag: 9e56dc59-03c1-5a93-86cd-1f63e609c86f
+
+	/// Upper end of the 95% range.
+	measure 'Share Applied High' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Applied High]))
+		formatString: 0.0%
+		lineageTag: 57ec96cf-9e44-598b-a1de-f6964da12ebd
+
+	/// Rand per letter sent, counting people who didn't borrow as zero.
+	measure 'Amount Borrowed per Offer' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Loan Size]))
+		formatString: #,0.0
+		lineageTag: 1e9f0578-cffd-5856-8c86-d41b8cae37fa
+
+	/// Rand per letter sent, counting people who didn't borrow as zero.
+	measure 'Interest per Offer' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Interest]))
+		formatString: #,0.0
+		lineageTag: b71553cc-24df-5bd2-9f9a-366599fb2841
+
+	/// Average amount past due over 7 to 12 months, in rand per letter sent.
+	measure 'Past Due per Offer' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Past Due]))
+		formatString: #,0.0
+		lineageTag: 5933ba5c-ad2e-562d-80c8-98c0ec1e87fb
+
+	/// Letters with a rate within 0.25 points of this price. Neighboring prices share letters.
+	measure 'Offers near This Price' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), SUM('Price Curve'[Offers Nearby]))
+		formatString: #,0
+		lineageTag: b037b702-60f4-5661-8046-bfaa7eed4a3d
+
+	/// Share who applied in one price band.
+	measure 'Share Applied in Band' =
+			IF(HASONEVALUE('Common Mistake'[Method]), SUM('Common Mistake'[Applied]))
+		formatString: 0.0%
+		lineageTag: 853a621c-8068-5681-a6fd-e1ca41fa85f0
+
+	/// Lower end of the 95% range.
+	measure 'Share Applied in Band Low' =
+			IF(HASONEVALUE('Common Mistake'[Method]), SUM('Common Mistake'[Applied Low]))
+		formatString: 0.0%
+		lineageTag: f8e3e997-18da-54ee-96dd-be6349f82ed1
+
+	/// Upper end of the 95% range.
+	measure 'Share Applied in Band High' =
+			IF(HASONEVALUE('Common Mistake'[Method]), SUM('Common Mistake'[Applied High]))
+		formatString: 0.0%
+		lineageTag: e7c36da3-2ff5-5db9-a9ae-757b1bb7960e
+
+	/// Difference per 1 point increase in the rate, in standard deviations.
+	measure 'Difference per Point' =
+			SUM(Balance[Difference])
+		formatString: 0.0000
+		lineageTag: eb68e673-e92d-5691-b439-c52b6f050a99
+
+	/// Lower end of the 95% range.
+	measure 'Difference Low' =
+			SUM(Balance[Low])
+		formatString: 0.0000
+		lineageTag: 1bae97eb-2559-5587-b3a1-51b738250404
+
+	/// Upper end of the 95% range.
+	measure 'Difference High' =
+			SUM(Balance[High])
+		formatString: 0.0000
+		lineageTag: d46da276-7518-5d53-9961-b41c0dfe7582
+
+	/// Change for each 1 point cut, with its unit.
+	measure 'Change per Cut' =
+			IF(HASONEVALUE('One Point Cut'[Measure]), FORMAT(SUM('One Point Cut'[Change]), "+0.00;-0.00;0.00") & " " & SELECTEDVALUE('One Point Cut'[Unit]))
+		lineageTag: 480fcd99-0397-5419-9c1e-89fca60e84d4
+
+	/// The 95% range of the change for each 1 point cut.
+	measure 'Change per Cut Range' =
+			IF(HASONEVALUE('One Point Cut'[Measure]), FORMAT(SUM('One Point Cut'[Low]), "+0.00;-0.00;0.00") & " to " & FORMAT(SUM('One Point Cut'[High]), "+0.00;-0.00;0.00"))
+		lineageTag: f06a3881-b454-5551-a958-b66b91670fa0
+
+	/// Gain over the normal price at the lower price with the highest estimate, in rand per offer.
+	measure 'Gain at Best Lower Price' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), FORMAT(SUM('Risk Group'[Gain]), "+0.0;-0.0;0.0"))
+		lineageTag: 756111d8-d050-510e-b338-73e51ae7591a
+
+	/// The 95% range of that gain, widened because every price was checked.
+	measure 'Gain Range at Best Lower Price' =
+			IF(HASONEVALUE('Risk Group'[Risk Group]), FORMAT(SUM('Risk Group'[Gain Low]), "+0.0;-0.0;0.0") & " to " & FORMAT(SUM('Risk Group'[Gain High]), "+0.0;-0.0;0.0"))
+		lineageTag: 957cb9b2-e60e-52df-8b1d-6c298c33d431
+
+	/// Headline number on the Result page.
+	measure 'Net Revenue Card' =
+			FORMAT(CALCULATE(SUM('One Point Cut'[Change]), 'One Point Cut'[Measure] = "Net Revenue per Offer"), "+0.00;-0.00;0.00") & " rand"
+		lineageTag: d50507eb-eebb-534b-9ab1-4c7625214940
+
+	/// Range for the headline number.
+	measure 'Net Revenue Card Range' =
+			"95% range: " & FORMAT(CALCULATE(SUM('One Point Cut'[Low]), 'One Point Cut'[Measure] = "Net Revenue per Offer"), "+0.00;-0.00;0.00") & " to " & FORMAT(CALCULATE(SUM('One Point Cut'[High]), 'One Point Cut'[Measure] = "Net Revenue per Offer"), "+0.00;-0.00;0.00")
+		lineageTag: 39807051-2f1e-5664-b9b9-dd53a0a342ac
+
+	/// Extra share who applied for each 1 point cut.
+	measure 'Applied Card' =
+			FORMAT(CALCULATE(SUM('One Point Cut'[Change]), 'One Point Cut'[Measure] = "Share Who Applied"), "+0.00;-0.00;0.00") & " points"
+		lineageTag: 63060e90-3f01-5c15-990c-89d3a535415b
+
+	/// Range for the extra share who applied.
+	measure 'Applied Card Range' =
+			"95% range: " & FORMAT(CALCULATE(SUM('One Point Cut'[Low]), 'One Point Cut'[Measure] = "Share Who Applied"), "+0.00;-0.00;0.00") & " to " & FORMAT(CALCULATE(SUM('One Point Cut'[High]), 'One Point Cut'[Measure] = "Share Who Applied"), "+0.00;-0.00;0.00")
+		lineageTag: a1b980c5-eb4c-59ba-86d8-d7b881e7d8aa
+
+	/// Recommendation from the decision rule, over all risk groups.
+	measure 'Verdict Card' =
+			IF(COUNTROWS(FILTER(ALL('Risk Group'), 'Risk Group'[Verdict] = "Change the price")) = 0, "Keep the Normal Price for Now", "Change the Price")
+		lineageTag: 989e4a32-aa68-5a0d-a608-265ac4bb81ab
+
+	/// Chart title that names the chosen risk group.
+	measure 'Result Chart Title' =
+			"Net Revenue per Offer by Price: " & SELECTEDVALUE('Risk Group'[Risk Group], "Choose One") & " Risk"
+		lineageTag: e4725492-b1ff-57a3-9433-4043178c1869
+
+	/// Chart title that names the chosen risk group.
+	measure 'Demand Chart Title' =
+			"Share Who Applied: " & SELECTEDVALUE('Risk Group'[Risk Group], "Choose One") & " Risk"
+		lineageTag: 52334e92-3359-59e7-9d74-5e936a313812
+
+	/// Chart title that names the chosen risk group.
+	measure 'Loan Chart Title' =
+			"Amount Borrowed per Offer: " & SELECTEDVALUE('Risk Group'[Risk Group], "Choose One") & " Risk"
+		lineageTag: cd71fc8a-58ac-51ae-a99a-e00215822731
+
+	/// Chart title that names the chosen risk group.
+	measure 'Interest Chart Title' =
+			"Interest per Offer: " & SELECTEDVALUE('Risk Group'[Risk Group], "Choose One") & " Risk"
+		lineageTag: a4dbc4bd-f101-52c3-a20b-b7e705403683
+
+	/// Chart title that names the chosen risk group.
+	measure 'Offers Chart Title' =
+			"Offers Behind Each Price: " & SELECTEDVALUE('Risk Group'[Risk Group], "Choose One") & " Risk"
+		lineageTag: dc7cb90c-8dcf-5cf3-98dc-63a53c68f7c7
+
+	/// Chart note for the wrong way.
+	measure 'Mixed Subtitle' =
+			"Applications seem to fall " & FORMAT(CALCULATE(SUM('One Point Cut'[Change]), 'One Point Cut'[Measure] = "Share Who Applied, Everyone Mixed Together"), "0.00") & " points for each 1 point increase in the rate."
+		lineageTag: 8d9eb3b6-1b25-5d8a-b9e9-784eb4bf03db
+
+	/// Chart note for the right way.
+	measure 'Separated Subtitle' =
+			"Applications fall " & FORMAT(CALCULATE(SUM('One Point Cut'[Change]), 'One Point Cut'[Measure] = "Share Who Applied"), "0.00") & " points for each 1 point increase in the rate."
+		lineageTag: 375be42f-0ebd-5b82-8aa9-c3d9138b9e74
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 1443f173-b8f5-5aa5-82ba-29d53f82dacf
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = User
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

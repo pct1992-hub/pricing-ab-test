@@ -1,0 +1,69 @@
+/// How much each customer characteristic differs per 1 point increase in the rate, in standard deviations.
+table Balance
+	lineageTag: 436678db-7d71-55c9-b4dc-510a5c117727
+
+	column Characteristic
+		dataType: string
+		lineageTag: 551c21b4-c698-5fd4-b70b-eec3e77cb24c
+		summarizeBy: none
+		sourceColumn: Characteristic
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		lineageTag: 67032e03-5c45-5385-9338-a49cf5e5b76a
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	column Offers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 06ddc275-fca5-5541-979f-683d690ed57c
+		summarizeBy: none
+		sourceColumn: Offers
+
+		annotation SummarizationSetBy = User
+
+	column Difference
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 18c926b7-8eb6-5ef1-ba3a-fb0e56bfbe74
+		summarizeBy: none
+		sourceColumn: Difference
+
+		annotation SummarizationSetBy = User
+
+	column Low
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 82fd1f0a-16d2-51cc-82f3-4c94b414e825
+		summarizeBy: none
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = User
+
+	column High
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 22ccac8e-8ed4-56d0-8998-da67b8d8bba5
+		summarizeBy: none
+		sourceColumn: High
+
+		annotation SummarizationSetBy = User
+
+	partition Balance = m
+		mode: import
+		source =
+				let
+				    Source = Table.RenameColumns(Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = "balance.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {{"characteristic", "Characteristic"}, {"offers", "Offers"}, {"difference_sd", "Difference"}, {"lower", "Low"}, {"upper", "High"}}),
+				    Ordered = Table.AddIndexColumn(Table.RemoveColumns(Source, {"t"}), "Sort Order", 1, 1),
+				    Typed = Table.TransformColumnTypes(Ordered, {{"Characteristic", type text}, {"Difference", type number}, {"Low", type number}, {"High", type number}, {"Sort Order", Int64.Type}, {"Offers", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
